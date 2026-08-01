@@ -1,0 +1,35 @@
+{
+  "resources/css/filament/admin/theme.css": {
+    "file": "assets/theme-3LpmA8pN.css",
+    "src": "resources/css/filament/admin/theme.css",
+    "isEntry": true,
+    "name": "theme",
+    "names": [
+      "theme.css"
+    ]
+  },
+  "themes/obsidian/css/app.css": {
+    "file": "assets/app-B_p_xMp8.css",
+    "src": "themes/obsidian/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "themes/obsidian/js/app.js": {
+    "file": "assets/app-CM7TPyly.js",
+    "name": "app",
+    "src": "themes/obsidian/js/app.js",
+    "isEntry": true
+  },
+  "themes/obsidian/js/easymde-entry.js": {
+    "file": "assets/easymde-entry-C2VIq2XC.js",
+    "name": "easymde-entry",
+    "src": "themes/obsidian/js/easymde-entry.js",
+    "isEntry": true,
+    "css": [
+      "assets/easymde-entry-DaCrUmpA.css"
+    ]
+  }
+}

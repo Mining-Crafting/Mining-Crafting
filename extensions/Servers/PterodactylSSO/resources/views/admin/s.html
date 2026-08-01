@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paymenter Pterodactyl SSO - Product Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0ea5e9;
+            --primary-dark: #0284c7;
+            --secondary-blue: #3b82f6;
+            --accent-blue: #6366f1;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --card-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --glow-blue: rgba(14, 165, 233, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--dark-bg);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: var(--text-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, var(--primary-blue) 60deg, transparent 120deg);
+            opacity: 0.05;
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            color: var(--primary-blue);
+        }
+
+        .logo i {
+            margin-right: 0.75rem;
+            font-size: 2.5rem;
+            text-shadow: 0 0 30px var(--glow-blue);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4.5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Feature Cards - Always 3 columns */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(30, 41, 59, 0.85) 100%);
+            border-radius: 18px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            background: var(--card-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            position: relative;
+        }
+
+        .feature-icon::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 16px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.5;
+        }
+
+        .feature-icon.primary {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(14, 165, 233, 0.05));
+            color: var(--primary-blue);
+        }
+
+        .feature-icon.secondary {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.05));
+            color: var(--secondary-blue);
+        }
+
+        .feature-icon.accent {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(99, 102, 241, 0.05));
+            color: var(--accent-blue);
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            flex-grow: 1;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .feature-list li i {
+            color: var(--success-color);
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+            font-size: 1.1rem;
+        }
+
+        /* Image Placeholder */
+        .image-placeholder {
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(30, 41, 59, 0.5) 100%);
+            border-radius: 16px;
+            margin: 4rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-placeholder::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(14, 165, 233, 0.05) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Security Section */
+        .security-section {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: var(--text-primary);
+            border-radius: 20px;
+            padding: 4rem;
+            margin: 4rem 0;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .security-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .security-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .security-section h2 {
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .security-section p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 3rem;
+        }
+
+        .security-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+        }
+
+        .security-feature {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .security-feature i {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-right: 1.5rem;
+            margin-top: 0.25rem;
+            text-shadow: 0 0 20px var(--glow-blue);
+        }
+
+        .security-feature h4 {
+            margin-bottom: 0.75rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .security-feature p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+            margin: 6rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+        }
+
+        .divider::after {
+            content: "⚡";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .security-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .security-section {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="logo">
+                <i class="fas fa-server"></i>
+                Paymenter Better Pterodactyl
+            </div>
+            <h1>Upgrade Pterodactyl with Direct <br /> Auto Login & Credentials </h1>
+            <p>Paymenter Better Pterodactyl keeps customers inside your brand while it handles their credentials, security emails, and on-demand server management actions instantly.</p>
+        </div>
+    </section>
+
+    <!-- All-in-one Extension Section -->
+    <section class="container">
+        <div class="section-title">
+            <h2>Seamless Integration from Start to Finish</h2>
+            <p>From checkout to first login, The extension transforms your Paymenter storefront into a frictionless gateway to the Pterodactyl panel.</p>
+        </div>
+
+
+
+
+
+            <div class="feature-card">
+                <div class="feature-icon secondary">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3>Encrypted Password Management</h3>
+                <p>Keep every password sealed with Laravel encryption while still offering one-tap reveal, reset, and auto-login when necessary.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Laravel encryption</li>
+                    <li><i class="fas fa-check-circle"></i> One-tap reveal</li>
+                    <li><i class="fas fa-check-circle"></i> Secure auto-login</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon accent">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Branded Audit Emails</h3>
+                <p>Send branded audit emails whenever sensitive actions fire, so customers trust your process from day one.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Custom branding</li>
+                    <li><i class="fas fa-check-circle"></i> Action-triggered emails</li>
+                    <li><i class="fas fa-check-circle"></i> Complete audit trail</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="image-placeholder">
+            <img src="https://picsum.photos/seed/pterodactyl-sso-dashboard/1920/1080.jpg" alt="Paymenter Pterodactyl SSO Dashboard">
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- High-Impact Automations Section -->
+    <section class="container">
+        <div class="section-title">
+            <span class="badge">High-Impact Automations</span>
+            <h2>Powerful Features That Save Time</h2>
+            <p>Streamline your workflow with powerful automations that save time and enhance the customer experience.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                </div>
+                <h3>Direct Auto Login (SSO)</h3>
+                <p>Give customers a big "Login to Panel" experience without ever leaving Paymenter. One secure handshake opens their server dashboard instantly and fires a security email for the audit trail.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Seamless SSO integration</li>
+                    <li><i class="fas fa-check-circle"></i> Single-click access</li>
+                    <li><i class="fas fa-check-circle"></i> Automatic security notifications</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon secondary">
+                    <i class="fas fa-key"></i>
+                </div>
+                <h3>Reset Password in One Tap</h3>
+                <p>Let clients regenerate Pterodactyl passwords from their service card. Passwords stay encrypted in storage, previews stay masked, and every reset email keeps both sides in the loop.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> One-tap password reset</li>
+                    <li><i class="fas fa-check-circle"></i> Encrypted storage</li>
+                    <li><i class="fas fa-check-circle"></i> Masked previews</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon accent">
+                    <i class="fas fa-tag"></i>
+                </div>
+                <h3>Custom Server Name at Checkout</h3>
+                <p>Capture the perfect server name during checkout and pass it straight to Pterodactyl. Your provisioning looks custom-built, and your clients see their server identity live the moment SSO launches.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Checkout name capture</li>
+                    <li><i class="fas fa-check-circle"></i> Instant provisioning</li>
+                    <li><i class="fas fa-check-circle"></i> Customized experience</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="image-placeholder">
+            <img src="https://picsum.photos/seed/pterodactyl-automation/1920/1080.jpg" alt="Pterodactyl Automation Features">
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Customer-Facing Essentials Section -->
+    <section class="container">
+        <div class="section-title">
+            <span class="badge">Customer-Facing Essentials</span>
+            <h2>Experience That Builds Trust</h2>
+            <p>Provide your customers with a seamless, secure experience that builds trust and reduces support tickets.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon primary">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <h3>Beautiful Credential Drawer</h3>
+                <p>Showcase the credentials view where customers can safely preview masked passwords, reveal on demand, and copy connection details without risking plain text storage.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Masked password previews</li>
+                    <li><i class="fas fa-check-circle"></i> On-demand reveal</li>
+                    <li><i class="fas fa-check-circle"></i> One-click copy details</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon secondary">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h3>Real-Time Security Alerts</h3>
+                <p>Highlight how every auto login, reveal, or reset can trigger a polished email notifying your customer. Transparency builds confidence and reduces "was this you?" tickets.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Action-triggered alerts</li>
+                    <li><i class="fas fa-check-circle"></i> Professional email templates</li>
+                    <li><i class="fas fa-check-circle"></i> Reduced support inquiries</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon accent">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Advanced Security Features</h3>
+                <p>Comprehensive security suite with encrypted storage, configurable notifications, and detailed logging for complete peace of mind.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> AES-256 encryption</li>
+                    <li><i class="fas fa-check-circle"></i> Configurable alerts</li>
+                    <li><i class="fas fa-check-circle"></i> Verbose diagnostics</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="image-placeholder">
+            <img src="https://picsum.photos/seed/pterodactyl-customer-interface/1920/1080.jpg" alt="Customer Interface">
+        </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="container">
+        <div class="security-section">
+            <div class="security-content">
+                <span class="badge">Security at the Core</span>
+                <h2>Enterprise-Grade Security</h2>
+                <p>Every credential your extension touches is wrapped in AES-256 encryption through Laravel's vault and protected with masked previews. Pair that with optional server-name callouts in alerts and your screenshot tells a full security story.</p>
+
+                <div class="security-features">
+                    <div class="security-feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h4>Encrypted Storage</h4>
+                            <p>Encrypted storage for saved passwords with automatic re-encryption if legacy values exist.</p>
+                        </div>
+                    </div>
+
+                    <div class="security-feature">
+                        <i class="fas fa-cog"></i>
+                        <div>
+                            <h4>Configurable Notifications</h4>
+                            <p>Security notifications configurable per action: auto login, reveal, regenerate.</p>
+                        </div>
+                    </div>
+
+                    <div class="security-feature">
+                        <i class="fas fa-file-alt"></i>
+                        <div>
+                            <h4>Advanced Logging</h4>
+                            <p>Logs and verbose diagnostics ready for advanced troubleshooting when you need it.</p>
+                        </div>
+                    </div>
+
+                    <div class="security-feature">
+                        <i class="fas fa-lock"></i>
+                        <div>
+                            <h4>AES-256 Encryption</h4>
+                            <p>Industry-standard encryption ensures your data remains secure at all times.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Image -->
+    <section class="container">
+        <div class="image-placeholder">
+            <img src="https://picsum.photos/seed/pterodactyl-final-showcase/1920/1080.jpg" alt="Final Product Showcase">
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<script src="https://www.google.com/recaptcha/api.js?render={{ config('settings.captcha_site_key') }}" async defer>
+</script>
+
+<div id="g-recaptcha" data-sitekey="{{ config('settings.captcha_site_key') }}"></div>
+
+<script>
+    document.addEventListener('livewire:initialized', () => {
+        const formEl = document.querySelector('#{{ $form }}');
+
+        if (!formEl) {
+            return;
+        }
+
+        let captchaSubmitting = false;
+
+        formEl.addEventListener("submit", function(event) {
+            if (captchaSubmitting) {
+                return;
+            }
+
+            event.preventDefault();
+            event.stopImmediatePropagation();
+
+            grecaptcha.ready(function() {
+                grecaptcha.execute('{{ config('settings.captcha_site_key') }}', {
+                    action: 'submit'
+                }).then(function(token) {
+                    captchaSubmitting = true;
+
+                    @this.set('captcha', token);
+
+                    setTimeout(() => {
+                        @this.submit();
+                        captchaSubmitting = false;
+                    }, 300);
+                });
+            });
+        }, true);
+    });
+</script>
